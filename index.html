@@ -7,6 +7,21 @@
         <title>Home | MSSK</title>
     </head>
     <body style="font-family: Segoe UI;">
+        <h4 id="headline">Countdown to Compilation of Windows SBS:</h4>
+        <div class="time-box">
+            <div class="number" id="hours">00</div>
+            <div class="label">Hours</div>
+        </div>
+        <div class="time-box">
+            <div class="number" id="minutes">00</div>
+            <div class="label">Minutes</div>
+        </div>
+        <div class="time-box">
+            <div class="number" id="seconds">00</div>
+            <div class="label">Seconds</div>
+            </div>
+    <div id="message">Launched!</div>
+        </div>
         <img src="pic/msskb12.png" width="100">
         <img src="pic/msskb87.png" width="300">
         <h1>Welcome to Microsoft SkyPeak</h1>
@@ -19,5 +34,35 @@
             <li><a href="info/sbs.html">Microsoft Singapore Bus Services</a></li>
         </ul>
         <a href="https://archive.org/details/mssk-win-archive"><h5>The Microsoft Pre-Releases Archive Download Page</h5></a>
+    <script>
+    // Target: November 27, 2026 at 00:00:00 Singapore Time (UTC+08:00)
+    const targetDate = new Date("2026-11-27T00:00:00+08:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        clearInterval(interval);
+        document.getElementById("timer").style.display = "none";
+        document.getElementById("headline").style.display = "none";
+        document.getElementById("message").style.display = "block";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    // Run immediately so there is no 1-second delay on load
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000);
+  </script>
     </body>
 </html>
